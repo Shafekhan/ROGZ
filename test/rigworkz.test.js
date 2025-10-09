@@ -49,7 +49,7 @@ describe("RigWorkZ token acceptance tests", function () {
     expect(bal).to.equal(MAX_SUPPLY);
   });
 
-  it("applies 1% buy tax when from is pair and both non-excluded", async function () {
+  it("applies 5% buy tax when from is pair and both non-excluded", async function () {
     const pairAddr = pair.target ?? pair.address;
     const rigAddr = rig.target ?? rig.address;
 
@@ -68,15 +68,15 @@ describe("RigWorkZ token acceptance tests", function () {
       ethers.parseUnits("1000", 18)
     );
 
-    // Expect 1% fee (user gets 990, contract keeps 10)
+    // Expect 5% fee (user gets 950, contract keeps 50)
     const userBal = await rig.balanceOf(user1.address);
-    expect(userBal).to.equal(ethers.parseUnits("990", 18));
+    expect(userBal).to.equal(ethers.parseUnits("950", 18));
 
     const contractFeeBal = await rig.balanceOf(rigAddr);
-    expect(contractFeeBal).to.equal(ethers.parseUnits("10", 18));
+    expect(contractFeeBal).to.equal(ethers.parseUnits("50", 18));
   });
 
-  it("applies 1% sell tax when to is pair and triggers swap/forward when threshold met", async function () {
+  it("applies 5% sell tax when to is pair and triggers swap/forward when threshold met", async function () {
     const routerAddr = router.target ?? router.address;
     const pairAddr = pair.target ?? pair.address;
     const rigAddr = rig.target ?? rig.address;

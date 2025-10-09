@@ -77,11 +77,6 @@ async function main() {
   console.log("  Marketing: ", marketingWallet, "→ 25%");
   console.log("  Development:", developmentWallet, "→ 15%");
   console.log("  Treasury:", treasuryWallet, "→ 10%");
-
-  // Helpful reminder for verification/liquidity (kept concise)
-  console.log(
-    "Post-deploy: verify contract on Etherscan and add Uniswap liquidity."
-  );
 }
 
 main().catch((err) => {

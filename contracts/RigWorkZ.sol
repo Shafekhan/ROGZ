@@ -133,8 +133,8 @@ contract RigWorkZ is ERC20, ERC20Permit, AccessControl {
         pathToWETH[1] = address(0); // Placeholder for WETH address
 
         // Set initial tax and swap parameters
-        buyTaxBps = 100; // 1% buy tax
-        sellTaxBps = 100; // 1% sell tax
+        buyTaxBps = 500; // 5% buy tax 
+        sellTaxBps = 500; // 5% sell tax
         swapThreshold = (MAX_SUPPLY * 1) / 10000; // 0.01% of total supply
         exclusionFreezeTimestamp = block.timestamp + 90 days;
 
